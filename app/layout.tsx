@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -41,6 +42,7 @@ export default function RootLayout({
     >
       <body className="min-h-dvh" suppressHydrationWarning>
         {children}
+        <Analytics />
       </body>
     </html>
   );

@@ -31,8 +31,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${nunito.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+    // suppressHydrationWarning: browser extensions (translators, form fillers,
+    // dark-mode tools) inject attributes into <html>/<body> before React
+    // hydrates. That is harmless and outside our control, so we don't warn on it.
+    <html
+      lang="en"
+      className={`${fredoka.variable} ${nunito.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-dvh" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

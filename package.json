@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "ably": "^2.25.0",
     "canvas-confetti": "^1.9.4",
     "motion": "^12.42.2",
